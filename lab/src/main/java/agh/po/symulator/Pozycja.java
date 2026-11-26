@@ -12,7 +12,10 @@ public class Pozycja {
         String pozY = String.valueOf(this.y);
         return pozX + " " + pozY;
     }
-
+    public Pozycja(double x,double y){
+        this.x = x;
+        this.y=y;
+    }
     public double getX() {
         return x;
     }
