@@ -13,4 +13,30 @@ public class Pozycja {
         return pozX + " " + pozY;
     }
 
+    public double getX() {
+        return x;
+    }
+    public double getY() {
+        return y;
+    }
+
+    public void przemiesc(double dt, double V, Pozycja cel){
+        if(this.x != cel.getX() && this.y != cel.getY()){
+            double odleglosc = Math.sqrt(Math.pow(this.x - cel.getX(), 2) + Math.pow(this.y-cel.getY(),2));
+            double dx = V*dt*(cel.getX()-this.x);
+            double dy = V*dt*(cel.getY()-this.y);
+            if(odleglosc >Math.sqrt(Math.pow(dx, 2) + Math.pow(dy,2))){
+                this.x+=dx;
+                this.y+=dy;
+            }else{
+                this.x = cel.getX();
+                this.y=cel.getY();
+            }
+
+        }
+
+
+
+    }
+
 }
