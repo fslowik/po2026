@@ -21,5 +21,4 @@ public class Samochod {
         return silnik.getWaga()+skrzynia.getWaga();
     }
 
-
 }
