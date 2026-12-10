@@ -33,6 +33,11 @@ public class SamochodController {
     public Button dodajNowyButton;
     public Button usunButton;
     public Pane mapaPane;
+
+    public TextField modelTextField;
+    public TextField nrRejestracyjnyTextField;
+    public TextField wagaSamochoduTextField;
+    public TextField predkoscTextField;
     private Samochod samochod = new Samochod("ferrari", "KTA12345", 300);
 
     public void onWlaczButton() {
@@ -59,6 +64,21 @@ public class SamochodController {
     }
 
     public void onZwolnijSprzegloButton(ActionEvent actionEvent) {
+    }
+    private void refresh(){
+        modelTextField.setText(samochod.getModel());
+        predkoscTextField.setText(String.valueOf(samochod.getPredkosc()));
+        silnikNazwaTextField.setText(samochod.getSilnik().getNazwa());
+        silnikCenaTextField.setText(String.valueOf(samochod.getSilnik().getCena()));
+        silnikWagaTextField.setText(String.valueOf((samochod.getSilnik().getWaga())));
+        skrzyniaNazwaTextField.setText(samochod.getSkrzynia().getNazwa());
+        skrzyniaCenaTextField.setText(String.valueOf(samochod.getSkrzynia().getCena()));
+        skrzyniaWagaTextField.setText(String.valueOf(samochod.getSkrzynia().getCena()));
+        sprzegloNazwaTextField.setText(samochod.getSprzeglo().getNazwa());
+        sprzegloCenaTextField.setText(String.valueOf(samochod.getSprzeglo().getCena()));
+        sprzegloWagaTextField.setText(String.valueOf(samochod.getSprzeglo().getWaga()));
+        sprzegloStanTextField.setText(String.valueOf((samochod.getSprzeglo().getStanSprzegla())));
+
     }
 }
 
