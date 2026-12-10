@@ -15,9 +15,10 @@
 <?import javafx.scene.layout.Pane?>
 <?import javafx.scene.layout.VBox?>
 
-<BorderPane xmlns="http://javafx.com/javafx/21"
-            xmlns:fx="http://javafx.com/fxml/1">
-
+<BorderPane
+        fx:controller="agh.po.symulatorgui.SamochodController"
+        xmlns="http://javafx.com/javafx"
+        xmlns:fx="http://javafx.com/fxml">
     <top>
         <HBox alignment="TOP_LEFT" spacing="8.0" style="-fx-background-color: #f4f4f4; -fx-border-color: #cccccc; -fx-border-width: 0 0 1 0;">
             <padding>
@@ -46,8 +47,8 @@
                         </GridPane>
 
                         <HBox spacing="8.0">
-                            <Button fx:id="wlaczButton" text="Włącz"/>
-                            <Button fx:id="wylaczButton" text="Wyłącz"/>
+                            <Button fx:id="wlaczButton" text="Włącz" onAction = "#onWlaczButton"/>
+                            <Button fx:id="wylaczButton" text="Wyłącz" onAction="#onWylaczButton"/>
                         </HBox>
                     </VBox>
                 </content>
@@ -75,8 +76,8 @@
                         </GridPane>
 
                         <HBox spacing="8.0">
-                            <Button fx:id="zwiekszBiegButton" text="Zwiększ bieg"/>
-                            <Button fx:id="zmniejszBiegButton" text="Zmniejsz bieg"/>
+                            <Button fx:id="zwiekszBiegButton" text="Zwiększ bieg" onAction="#onZwiekszBiegButton"/>
+                            <Button fx:id="zmniejszBiegButton" text="Zmniejsz bieg" onAction="#onZmniejszBiegButton"/>
                         </HBox>
                     </VBox>
                 </content>
@@ -104,8 +105,10 @@
                         </GridPane>
 
                         <HBox spacing="8.0">
-                            <Button fx:id="dodajGazuButton" text="Dodaj gazu"/>
-                            <Button fx:id="ujmijGazuButton" text="Ujmij gazu"/>
+                            <Button fx:id="dodajGazuButton"
+                                    text="Dodaj gazu"
+                                    onAction="#onDodajGazuButton"/>
+                            <Button fx:id="ujmijGazuButton" text="Ujmij gazu" onAction="#onUjmijGazuButton"/>
                         </HBox>
                     </VBox>
                 </content>
@@ -133,8 +136,8 @@
                         </GridPane>
 
                         <HBox spacing="8.0">
-                            <Button fx:id="wcisnijSprzegloButton" text="Wciśnij"/>
-                            <Button fx:id="zwolnijSprzegloButton" text="Zwolnij"/>
+                            <Button fx:id="wcisnijSprzegloButton" text="Wciśnij" onAction="#onWcisnijSprzegloButton"/>
+                            <Button fx:id="zwolnijSprzegloButton" text="Zwolnij" onAction="#onZwolnijSprzegloButton"/>
                         </HBox>
                     </VBox>
                 </content>

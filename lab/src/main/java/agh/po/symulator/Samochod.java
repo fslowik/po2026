@@ -20,5 +20,11 @@ public class Samochod {
     public double getWaga(){
         return silnik.getWaga()+skrzynia.getWaga();
     }
+    public Samochod(String nazwa, String rejest, int vmax){
+        this.model = nazwa;
+        this.nrRejest = rejest;
+        this.predkoscMax = vmax;
+
+    }
 
 }
