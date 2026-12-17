@@ -15,9 +15,10 @@ import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.VBox;
 import java.net.URL;
+import agh.po.symulator.SamochodListener;
 
 
-public class SamochodController {
+public class SamochodController implements SamochodListener {
     public Button zwiekszBiegButton;
     public Button zmniejszBiegButton;
     public TextField silnikNazwaTextField;
@@ -52,54 +53,46 @@ public class SamochodController {
     public Label carNameLabel;
     private ObservableList<Samochod> samochody = FXCollections.observableArrayList();
 
-    private Samochod samochod = new Samochod("ferrari", "KTA12345", 300);
+    private Samochod samochod;
 
     public void onWlaczButton() {
         samochod.wlacz();
-        refresh();
     }
 
     public void onWylaczButton(ActionEvent actionEvent) {
         samochod.wylacz();
-        refresh();
     }
 
     public void onZwiekszBiegButton(ActionEvent actionEvent) {
         try {
-            samochod.getSkrzynia().zwiekszBieg();
+            samochod.zwiekszBieg();
         } catch (Exception e) {
             pokazBlad(e.getMessage());
         }
-        refresh();
     }
 
     public void onZmniejszBiegButton(ActionEvent actionEvent) {
         try {
-            samochod.getSkrzynia().zmniejszBieg();
+            samochod.zmniejszBieg();
         } catch (Exception e) {
             pokazBlad(e.getMessage());
         }
-        refresh();
     }
 
     public void onDodajGazuButton(ActionEvent actionEvent) {
-        samochod.getSilnik().zwiekszObroty(500);
-        refresh();
+        samochod.dodajGazu(500);
     }
 
     public void onUjmijGazuButton(ActionEvent actionEvent) {
-        samochod.getSilnik().zmniejszObroty(500);
-        refresh();
+        samochod.ujmijGazu(500);
     }
 
     public void onWcisnijSprzegloButton(ActionEvent actionEvent) {
-        samochod.getSprzeglo().wcisnij();
-        refresh();
+        samochod.wcisnijSprzeglo();
     }
 
     public void onZwolnijSprzegloButton(ActionEvent actionEvent) {
-        samochod.getSprzeglo().zwolnij();
-        refresh();
+        samochod.zwolnijSprzeglo();
     }
     private void refresh(){
         modelTextField.setText(samochod.getModel());
@@ -141,10 +134,11 @@ public class SamochodController {
         samochodComboBox.getSelectionModel().selectFirst();
         samochod = samochodComboBox.getSelectionModel().getSelectedItem();
 
-        samochodComboBox.setOnAction(event -> {
-            samochod = samochodComboBox.getSelectionModel().getSelectedItem();
-            refresh();
-        });
+        samochodComboBox.setOnAction(event ->
+                ustawAktywny(samochodComboBox.getSelectionModel().getSelectedItem())
+        );
+        samochodComboBox.getSelectionModel().selectFirst();
+        ustawAktywny(samochodComboBox.getSelectionModel().getSelectedItem());
 
         refresh();
 
@@ -157,7 +151,17 @@ public class SamochodController {
         alert.setContentText(blad);
         alert.showAndWait();
     }
+    private void ustawAktywny(Samochod nowy) {
+        if (samochod != null) samochod.removeListener(this);
+        samochod = nowy;
+        if (samochod != null) samochod.addListener(this);
+        refresh();
+    }
 
 
+    @Override
+    public void update() {
+        refresh();
+    }
 }
 

@@ -1,6 +1,19 @@
 package agh.po.symulator;
 
+import java.util.ArrayList;
+import java.util.List;
+
 public class Samochod {
+    private final List<SamochodListener> listeners = new
+            ArrayList<>();
+    public void addListener(SamochodListener l) { listeners.add(l); }
+    public void removeListener(SamochodListener l)
+    { listeners.remove(l); }
+    private void notifyListeners() {
+        for (SamochodListener l : listeners) {
+            l.update();
+        }
+    }
     private Pozycja pozycja;
     private Silnik silnik;
     private SkrzyniaBiegow skrzynia;
@@ -13,13 +26,15 @@ public class Samochod {
     public void wlacz(){
         this.stan = true;
         this.silnik.uruchom();
+        notifyListeners();
     }
     public void wylacz(){
         this.stan = false;
         this.silnik.zatrzymaj();
+        notifyListeners();
     }
     public void jedzDo(String cel){
-
+        notifyListeners();
     }
     public double getWaga(){
 
@@ -91,7 +106,35 @@ public class Samochod {
     public Sprzeglo getSprzeglo() {
         return sprzeglo;
     }
+    public void zwiekszBieg() throws Exception {
+        this.skrzynia.zwiekszBieg();
+        notifyListeners();
+    }
 
+    public void zmniejszBieg() throws Exception {
+        this.skrzynia.zmniejszBieg();
+        notifyListeners();
+    }
+
+    public void dodajGazu(int delta) {
+        this.silnik.zwiekszObroty(delta);
+        notifyListeners();
+    }
+
+    public void ujmijGazu(int delta) {
+        this.silnik.zmniejszObroty(delta);
+        notifyListeners();
+    }
+
+    public void wcisnijSprzeglo() {
+        this.sprzeglo.wcisnij();
+        notifyListeners();
+    }
+
+    public void zwolnijSprzeglo() {
+        this.sprzeglo.zwolnij();
+        notifyListeners();
+    }
     public void setSprzeglo(Sprzeglo sprzeglo) {
         this.sprzeglo = sprzeglo;
     }
