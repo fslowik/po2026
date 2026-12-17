@@ -11,7 +11,7 @@ public class Silnik extends Komponent {
     }
 
     public void zwiekszObroty(int delta){
-        this.obroty = Math.max(this.obroty + delta, this.maxObroty);
+        this.obroty = Math.min(this.obroty + delta, this.maxObroty);
     }
     public void zmniejszObroty(int delta){
         if(this.obroty - delta >=1000){
@@ -19,8 +19,11 @@ public class Silnik extends Komponent {
         }else zatrzymaj();
     }
     public Silnik(int maxObr){
-        this.maxObroty = obroty;
+        this.maxObroty = maxObr;
         this.obroty = 0;
+    }
+    public int getObroty() {
+        return obroty;
     }
 
 

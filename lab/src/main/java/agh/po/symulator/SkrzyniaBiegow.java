@@ -13,14 +13,18 @@ public class SkrzyniaBiegow extends Komponent{
     }
     public void zmniejszBieg() throws Exception {
         if(sprzeglo.stanSprzegla){
-            if(this.aktualnyBieg < this.iloscBiegow){
+            if(this.aktualnyBieg > 0){
                 this.aktualnyBieg--;
             }
         }else throw new Exception("nie wcisnieto sprzegla");
     }
-    public SkrzyniaBiegow(int iloscBiegow){
+    public SkrzyniaBiegow(int iloscBiegow, Sprzeglo sprzeglo) {
         this.iloscBiegow = iloscBiegow;
         this.aktualnyBieg = 0;
+        this.sprzeglo = sprzeglo;
         this.sprzeglo.zwolnij();
+    }
+    public int getAktualnyBieg() {
+        return aktualnyBieg;
     }
 }

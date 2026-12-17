@@ -11,4 +11,10 @@ public class Sprzeglo extends Komponent{
     public boolean getStanSprzegla(){
         return stanSprzegla;
     }
+    public Sprzeglo() {
+        this.nazwa = "sprzeglo";
+        this.waga = 20;
+        this.cena = 1500;
+        this.stanSprzegla = false;
+    }
 }
